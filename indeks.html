@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Razlozi zašto te volim</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Parisienne&family=Roboto:wght@400;700&display=swap');
+
+  body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #ffe6f0, #fff0f5);
+    color: #333;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+  }
+
+  h1 {
+    font-family: 'Parisienne', cursive;
+    font-size: 3em;
+    color: #d6336c;
+    margin-bottom: 25px;
+  }
+
+  #reason-box {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 25px;
+    border-radius: 20px;
+    max-width: 650px;
+    margin: 0 auto 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+  }
+
+  #reason-text {
+    font-size: 1.3em;
+    margin-bottom: 15px;
+    min-height: 50px;
+  }
+
+  #reason-image { 
+    max-width: 100%; 
+    max-height: 300px; /* ograničena visina slike */
+    object-fit: cover; 
+    border-radius: 15px; 
+    margin-bottom: 15px; 
+    transition: all 0.4s ease; 
+  }
+
+  button {
+    padding: 12px 25px;
+    margin: 5px;
+    font-size: 1em;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: #ff4d6d;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background-color: #d6336c;
+  }
+
+  #all-reasons {
+    display: none;
+    max-width: 650px;
+    margin: 15px auto;
+    text-align: left;
+    background: #fff0f5;
+    padding: 15px;
+    border-radius: 15px;
+    overflow-y: auto;
+    max-height: 300px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }
+
+  #all-reasons ul {
+    padding-left: 20px;
+    margin: 0;
+  }
+
+  #all-reasons li {
+    margin-bottom: 5px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Razlozi zašto te volim</h1>
+
+<div id="reason-box">
+  <div id="reason-text">Klikni "Novi razlog" da vidiš razlog :)</div>
+  <img id="reason-image" src="" alt="Razlog slika">
+</div>
+
+<button onclick="showRandomReason()">Novi razlog</button>
+<button onclick="toggleAllReasons()">Prikaži/Sakrij sve razloge</button>
+
+<div id="all-reasons"></div>
+
+<script>
+alert("Ovo je posebna stranica za tebe! ❤️");
+
+// 184 razloga
+const reasons = [
+"jer si moja princeza",
+"jer si moja mišica",
+"jer si moja ljubav",
+"jer si moja mini slatkica",
+"volim tvoj osmijeh",
+"volim kak me nasmijavas",
+"volim kak se smijes mojim glupim forama",
+"volim kak me volis",
+"jer si moj prdo",
+"volim kak se ne snalazis u prostoru",
+"volim dok si mala zlica",
+"volim dok meni das da budem mala zlica",
+"volim tvoje puse",
+"volim tvoje kaddlse",
+"volim fino papati stobom",
+"volim fino piti stobom",
+"volim sleepovere i power napove stobom",
+"jer si moj smarty pants",
+"volim putovati s tobom",
+"jer se uz tebe osjecam doma",
+"jer imas strpljenja s menom",
+"volim kad mi govoris da sam tvoj mis",
+"volim kad govoris da sam tvoja nutria",
+"jer trpis honkhonk",
+"volim tvoje oci",
+"volim tvoje NOVE NOKTE JRR",
+"volim kak imamo svoj jezik",
+"volim kak se moremo glupirati skupa",
+"volim kad si ponosna na mene",
+"jer si ti moj ponos",
+"volim kak me vodis svugde s sobom",
+"volim kak me drzis za ruku dok hodamo",
+"volim kak cijenis moj pjevacki talent",
+"volim tvoj nosic i uheka",
+"volim dok skupa delamo nekaj novo",
+"volim dok skupa gledamo film ili seriju",
+"jer oces igrati CR s menom",
+"jer nikad nisam bil tak sretan ko od kad imam tebe",
+"volim tvoje poklone i iznenadenja",
+"jer radi tebe hocu biti bolji",
+"jer si opustena oko mene",
+"jer ti mogu sve reci",
+"jer si najljepsa i kad ne pokusavas",
+"jer me uvijek mozes nasmijati",
+"volim kad delamo scene skupa",
+"jer si moj passenger princess",
+"jer si DJ Dora u autu",
+"jer mi daš da pajkim duže ujutro",
+"volim dok se spominamo o budućnoosti",
+"JER SIII SAMO MOJA HURRAAAAY",
+"jer si uvijek tu za mene",
+"jer mi uljepšavaš dan",
+"jer mi smijeh s tobom uvijek popravi raspoloženje",
+"jer uživamo u malim stvarima skupa",
+"jer me uvijek razumiješ",
+"jer znam da se mogu osloniti na tebe",
+"jer zajedno stvaramo lijepe uspomene",
+"jer tvoj osmijeh je zarazan",
+"jer volim kad razgovaramo satima",
+"jer se osjećam sigurno s tobom",
+"jer mi daješ snagu kad mi treba",
+"jer se smijemo zajedno svemu",
+"jer mi pokazuješ nove perspektive",
+"jer tvoje riječi uvijek utješe",
+"jer zajedno učimo jedno o drugome",
+"jer se možemo glupirati i biti ozbiljni",
+"jer svaki poljubac je poseban",
+"jer mi je s tobom svaki dan bolji",
+"jer tvoji zagrljaji liječe",
+"jer mi pokazuješ kako biti strpljiv",
+"jer si moja inspiracija",
+"jer volim tvoj glas kad me zoveš",
+"jer smo tim",
+"jer mi daješ osjećaj doma",
+"jer volim kada igramo alias",
+"jer volim tvoj humor",
+"jer si iskrena i to mi se sviđa",
+"jer se možemo prepirati i smijati nakon toga",
+"jer si moj mir",
+"jer me uvijek slušaš",
+"jer mi daješ slobodu biti ja",
+"jer ti vjerujem",
+"jer zajedno volimo gluposti",
+"jer si jedinstvena",
+"jer mi uljepšavaš male trenutke",
+"jer volim kad zajedno planiramo budućnost",
+"jer mi pokazuješ ljubav na svoj način",
+"jer tvoje oči su posebne",
+"jer tvoj osmijeh mi stalno ostaje u glavi",
+"jer tvoje ruke najbolje grle",
+"jer si moj najbolji prijatelj",
+"jer smo kompatibilni",
+"jer zajedno rastemo",
+"jer me podržavaš u ludim idejama",
+"jer volim kada me nasmiješ iznenada",
+"jer si moj oslonac",
+"jer zajedno volimo tišinu",
+"jer si moja sreća",
+"jer mi svaki dan nešto novo pokažeš",
+"jer volim naš mali svijet",
+"jer zajedno osjećamo muziku",
+"jer tvoje riječi griju",
+"volim kad mi kuhaš ili zajedno kuhamo",
+"jer smo nesavršeni, ali savršeni jedno za drugo",
+"jer tvoja energija me motivira",
+"jer volim kada se smijemo glupostima",
+"jer mi pokazuješ ljepotu svakog dana",
+"jer zajedno volimo avanture",
+"jer mi daješ ljubav bez uvjeta",
+"jer ti mogu reći sve",
+"jer zajedno volimo šetnje (po ljeti :))",
+"jer si moj prioritet",
+"jer se osjećam voljeno",
+"jer tvoje ruke su tople",
+"volim kad se smijemo zajedno",
+"jer si moj oslonac u teškim danima",
+"jer se dobro slažemo",
+"volim kada me pratiš u ludim idejama",
+"jer si moja inspiracija za bolje",
+"jer volim tvoju spontanost",
+"jer volim tvoju iskrenost",
+"jer si moj partner u svemu",
+"jer volim kada se smijemo zajedno u autu",
+"jer si moj razlog da vjerujem u ljubav",
+"jer si uvijek autentična",
+"jer zajedno cijenimo male stvari",
+"jer tvoja prisutnost umiruje",
+"jer mi pokazuješ kako biti bolji",
+"volim kada mi šalješ poruke",
+"volim kada zajedno pijemo kavu",
+"volim naš humor",
+"volim kada mi praviš društvo",
+"volim kada zajedno gledamo zalazak sunca",
+"jer mi pokazuješ strpljenje",
+"jer se osjećam sretnije s tobom",
+"jer zajedno stvaramo rutinu koja nam odgovara",
+"jer tvoj dodir mi znači",
+"volim kada razgovaramo o snovima",
+"jer si moj motivator",
+"volim kada se držimo za ruke",
+"volim kada zajedno planiramo putovanja",
+"jer tvoje riječi mi daju sigurnost",
+"jer zajedno učimo jedno od drugoga",
+"jer se osjećam cijenjeno",
+"jer zajedno dijelimo tajne",
+"volim kada me pratiš u hobijima",
+"jer si moj dom",
+"volim kada zajedno slavimo male pobjede",
+"jer tvoje oči sjaje",
+"jer tvoj smijeh je najbolji zvuk",
+"volim kada zajedno smišljamo planove",
+"jer si moj najbolji izbor",
+"jer zajedno rastemo i učimo",
+"volim tvoju spontanost",
+"jer volim tvoje male geste",
+"jer si uvijek iskrena sa mnom",
+"volim kada mi držiš ruku dok spavamo",
+"jer zajedno volimo provoditi svaki trenutak",
+"jer tvoj osmijeh mijenja dan",
+"jer volim kad zajedno istražujemo",
+"jer si moj sigurni kutak",
+"jer se osjećam živim s tobom",
+"jer zajedno volimo tihe večeri",
+"volim kada mi pričaš tračeve",
+"jer si moj najveći fan",
+"volim kada zajedno stvaramo uspomene",
+"jer si moja svakodnevna sreća",
+"jer zajedno gradimo naš svijet",
+"jer si moj oslonac kad padam",
+"volim kada se smijemo zajedno u krevetu",
+"jer si moj razlog za osmijeh svaki dan",
+"jer volim kada zajedno volimo glazbu",
+"jer tvoje riječi uvijek tješe",
+"volim kada dijelimo male rituale",
+"jer si moj najbolji suputnik",
+"volim kad se smijemo zajedno u kuhinji",
+"volim kada se zajedno prisjećamo ludih trenutaka",
+"jer tvoj dodir je topao",
+"jer zajedno stvaramo uspomene",
+"jer si moj mir u svijetu",
+"volim kada zajedno gledamo filmove",
+"jer zajedno cijenimo male stvari",
+"volim kada se smijemo do suza",
+"jer si uvijek autentična",
+"jer zajedno učimo jen od drugoga",
+"jer volim kada dijelimo šaljive trenutke",
+"jer si moj najbolji partner u životu"
+];
+
+// Funkcija za prikaz random razloga i slike
+function showRandomReason() {
+  const index = Math.floor(Math.random() * reasons.length);
+  const reason = reasons[index];
+  document.getElementById("reason-text").innerText = reason;
+  const imageIndex = Math.floor(Math.random() * 15) + 1;
+  document.getElementById("reason-image").src = `slika_${imageIndex}.jpeg`;
+}
+
+// Funkcija za prikaz/sakrij svih razloga
+function toggleAllReasons() {
+  const allDiv = document.getElementById("all-reasons");
+  if (allDiv.style.display === "none" || allDiv.style.display === "") {
+    allDiv.innerHTML = "<ul>" + reasons.map(r => `<li>${r}</li>`).join('') + "</ul>";
+    allDiv.style.display = "block";
+  } else {
+    allDiv.style.display = "none";
+  }
+}
+</script>
+
+</body>
+</html>
